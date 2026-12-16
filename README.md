@@ -16,6 +16,8 @@ vernesong/mihomo `Alpha` 分支（Smart）源码加补丁后的 linux-amd64 构�
 
 构建时另将 `component/updater/update_core.go` 的 Alpha 下载地址改为本仓库 `Prerelease-Alpha`，内核自更新取本仓库文件。
 
+上游 `adapter/adapter.go` 中 `statusRequest` 仍按单参数调用 `tls.BuildWebsocketHandshakeState` 时，构建补上 `uCfg` 参数（MetaCubeX `39a03b8` 起该函数需传入 `UClient` 所用配置）；上游已修正时不改动。
+
 ## 限制
 
 `smart-hosts.patch` 只改写交给前置节点的目标地址。TLS 类落地节点（VLESS、Trojan、VMess、AnyTLS 等开启 TLS 时）的 SNI 以明文经过前置节点，SNI 取 `servername` / `sni`，未设置时为 `server` 域名；非 TLS 的 WebSocket、HTTP 传输中 `Host` 头同样为明文。前置节点服务端开启嗅探并覆盖目标时，以该域名替换 IP 后自行解析，hosts 中的自定义域名在前置节点无法解析，连接失败。客户端无法关闭服务端嗅探。Shadowsocks 等不含明文域名的协议不受影响。

@@ -82,6 +82,8 @@ jobs:
           f=component/updater/update_core.go
           sed -i "s#github.com/vernesong/mihomo/releases/download/$TAG/#github.com/$GITHUB_REPOSITORY/releases/download/$TAG/#" "$f"
           [ "$(grep -c "github.com/$GITHUB_REPOSITORY/releases/download/$TAG/" "$f")" = 2 ]
+          # 上游 Smart 探测未跟进 BuildWebsocketHandshakeState 新签名（MetaCubeX 39a03b8）时补参数，已修复则不变
+          sed -i 's/tls\.BuildWebsocketHandshakeState(uConn)/tls.BuildWebsocketHandshakeState(uConn, uCfg)/' adapter/adapter.go
           [ "$(grep -c 'ApplyHosts(' component/proxydialer/proxydialer.go)" = 2 ]
           [ "$(grep -c 'proxydialer.ApplyHosts(' adapter/adapter.go)" = 2 ]
           test -z "$(gofmt -l $all)"
