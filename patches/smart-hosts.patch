@@ -1,7 +1,7 @@
 Smart 分支：dialer-proxy 拨号、健康检查与 Smart 探测前按 hosts 改写目标
 
 diff --git a/adapter/adapter.go b/adapter/adapter.go
-index 6db1e6e..6f20995 100644
+index c107a60..1c2ec72 100644
 --- a/adapter/adapter.go
 +++ b/adapter/adapter.go
 @@ -18,6 +18,7 @@ import (
